@@ -1,0 +1,39 @@
+# =============================================================================
+# Configuration for 7043SCN Task 2 — PPO Agent on Chef's Hat
+# Variant 5: Robustness and Generalisation (student ID 16787601 mod 7 = 5)
+# =============================================================================
+
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  ppo_epochs: 4
+  mini_batch_size: 64
+  entropy_beta: 0.01
+  value_loss_coef: 0.5
+
+training:
+  num_matches: 1000
+  save_interval: 500
+  log_interval: 10
+
+# Variant 5: Robustness and Generalisation
+# The evaluation script will run across multiple seeds and opponent types.
+# The training script runs with a single seed for the main model.
+evaluation:
+  eval_matches: 200
+  # List of seeds to evaluate the trained model against
+  seeds: [42, 123, 999]
+  # List of opponent configurations to test against
+  # 'random': 3x RandomAgent
+  # 'mixed': 1x RandomAgent, 1x HeuristicAgent, 1x RuleBasedAgent (requires implementation)
+  opponent_setups: ["random"] # Add "mixed" once other agents are implemented
+
+environment:
+  num_players: 4
+
+experiment:
+  seed: 42 # Main training seed
+  experiment_id: "ppo_variant5_robustness"
+

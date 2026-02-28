@@ -1,0 +1,10 @@
+tensorflow==2.16.1
+numpy==1.26.4
+pyyaml==6.0.1
+matplotlib==3.8.3
+pandas==2.2.1
+
+# Install Chef's Hat Gym from source:
+# git clone https://github.com/pablovin/ChefsHatGYM.git
+# cd ChefsHatGYM
+# pip install .
